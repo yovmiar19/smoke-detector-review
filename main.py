@@ -6,7 +6,6 @@ off, a fire drill the whole street got to hear. Writes the
 single line to /output/entry.txt, the path the grader reads.
 """
 
-import os
 from pathlib import Path
 
 LINE = (
@@ -25,7 +24,7 @@ def check(line: str) -> None:
 
 def main() -> None:
     check(LINE)
-    out = Path(os.environ.get("ENTRY_OUTPUT", "/output/entry.txt"))
+    out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(LINE, encoding="utf-8")
     print(f"{len(LINE)} chars: {LINE}")
